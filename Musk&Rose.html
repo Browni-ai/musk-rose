@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musk & Rose · Marriage Questions</title>
+<meta name="color-scheme" content="light">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FDFCFA;--bg2:#F6F3EE;--bg3:#EEE9E2;
+  --card:#FFFFFF;--border:rgba(28,25,22,.1);--border2:rgba(28,25,22,.18);
+  --text:#1C1916;--text2:#5A524C;--text3:#8A8078;
+  --rust:#D85A30;--rust-d:#993C1D;--rust-m:#E8855F;--rust-l:#FAECE7;--rust-b:#F5C4B3;
+  --musk:#7D6245;--musk-l:#EDE5D8;--musk-b:#CDBFA0;
+  --rose:#B56078;--rose-l:#F9EDF1;--rose-b:#E6B8C8;
+  --danger:#C4472A;--r:10px;--rm:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:light!important}
+body{font-family:'DM Sans',sans-serif;background:#FDFCFA!important;color:#1C1916!important;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:28px 20px;-webkit-font-smoothing:antialiased}
+.card{background:#FFFFFF!important;color:#1C1916!important}
+.qtext{color:#1C1916!important}
+.lbl{color:#8A8078!important}
+.sub,.mode-desc,.handoff-sub{color:#5A524C!important}
+input[type=text],textarea{background:#FFFFFF!important;color:#1C1916!important;border-color:rgba(28,25,22,.2)!important}
+.chip{background:#FFFFFF!important;color:#1C1916!important}
+.chip.sel{background:#FAECE7!important}
+.topt{background:#FFFFFF!important;color:#1C1916!important}
+.topt.act{background:#D85A30!important;color:#FFFFFF!important}
+.mode-card{background:#FFFFFF!important;color:#1C1916!important}
+.atext,.report-atext{color:#1C1916!important}
+.report-q{color:#1C1916!important}
+.note-textarea{background:#FDFCFA!important;color:#1C1916!important}
+.ai-card{background:var(--rust-l);border:1px solid var(--rust-b);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:.75rem}
+.ai-card!important{background:var(--rust-l)!important}
+.ai-lbl{font-size:.67rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.ai-lbl::before{content:'✦';font-size:.6rem}
+.ai-qtext{font-family:'Lora',Georgia,serif;font-size:1.1rem;line-height:1.6;font-style:italic;color:var(--text)}
+.ai-loading{font-size:.85rem;color:var(--text3);font-style:italic}
+.btn-bk{font-size:.82rem;padding:7px 14px;color:var(--text3);border-color:var(--border2)}
+.btn-bk.active{color:var(--rust);border-color:var(--rust-b);background:var(--rust-l)}
+.btn-bk:hover{border-color:var(--rust-m);color:var(--rust)}
+.revisit-section{background:var(--rust-l);border:1px solid var(--rust-b);border-radius:var(--r);padding:1.25rem;margin-bottom:.75rem}
+.revisit-heading{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);margin-bottom:.875rem;display:flex;align-items:center;gap:.4rem}
+.revisit-item{padding-bottom:.875rem;margin-bottom:.875rem;border-bottom:1px solid var(--rust-b)}
+.revisit-item:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none}
+.wrap{width:100%;max-width:560px}
+.title{font-family:'Lora',Georgia,serif;font-size:2rem;font-weight:400;letter-spacing:-.01em;margin-bottom:.2rem;color:var(--text)}
+.title span{color:var(--rust)}
+.title-sm{font-family:'Lora',Georgia,serif;font-size:1.3rem;font-weight:400;margin-bottom:1.25rem;color:var(--text)}
+.sub{font-size:.82rem;color:var(--text2);margin-bottom:1.5rem;line-height:1.65}
+.card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.25rem;margin-bottom:.75rem}
+.lbl{font-size:.67rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--text3);margin-bottom:.5rem;display:block}
+.qtext{font-family:'Lora',Georgia,serif;font-size:1.25rem;line-height:1.6;font-weight:400;font-style:italic;color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:var(--rm);border:1px solid var(--border2);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;background:var(--card);color:var(--text);transition:all .13s}
+.btn:hover{border-color:var(--text3)}
+.btn-p{background:var(--rust);color:#fff;border-color:var(--rust)}
+.btn-p:hover{background:var(--rust-d);border-color:var(--rust-d)}
+.btn-p:disabled{opacity:.45;cursor:not-allowed}
+.btn-full{width:100%}
+.btn-lg{padding:13px 24px;font-size:.95rem}
+input[type=text],textarea{width:100%;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--rm);font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);background:var(--card);outline:none;transition:border-color .13s}
+input[type=text]:focus,textarea:focus{border-color:var(--rust)}
+textarea{resize:vertical;min-height:115px;line-height:1.65}
+.fg{margin-bottom:1rem}
+.code{font-family:'DM Sans',monospace;font-size:2.4rem;font-weight:300;letter-spacing:.25em;text-align:center;padding:.875rem;background:var(--rust-l);border-radius:var(--rm);border:1px solid var(--rust-b);margin:.75rem 0;color:var(--rust)}
+.progrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.badge{display:inline-block;padding:3px 12px;border-radius:100px;font-size:.7rem;font-weight:500;letter-spacing:.03em}
+.badge-rust{background:var(--rust-l);color:var(--rust)}
+.badge-sage{background:var(--musk-l);color:var(--musk)}
+.trow{display:flex;align-items:center;gap:.625rem;margin-bottom:1rem}
+.ttrack{flex:1;height:2px;background:var(--border2);border-radius:2px;overflow:hidden}
+.tfill{height:100%;border-radius:2px;background:var(--rust);transition:width 1s linear}
+.tfill.urg{background:var(--danger)}
+.tnum{font-size:.82rem;font-weight:500;min-width:32px;text-align:right;color:var(--text3)}
+.tnum.urg{color:var(--danger)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin:.75rem 0}
+.abox{padding:.875rem;border-radius:var(--rm);border:1px solid var(--border2)}
+.abox.mine{background:var(--musk-l);border-color:var(--musk-b)}
+.abox.theirs{background:var(--rose-l);border-color:var(--rose-b)}
+.aname{font-size:.67rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:.35rem}
+.atext{font-size:.875rem;line-height:1.65;word-break:break-word;color:var(--text)}
+.srow{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--text2);margin-bottom:.35rem}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--border2);flex-shrink:0}
+.dot.on{background:var(--musk)}
+.dot.sub{background:var(--rose)}
+.dot.pulse{animation:P 1.4s infinite}
+@keyframes P{0%,100%{opacity:.3}50%{opacity:1}}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.chip{display:flex;align-items:center;padding:.5rem .75rem;border:1px solid var(--border2);border-radius:var(--rm);cursor:pointer;background:var(--card);transition:all .12s;user-select:none}
+.chip:hover{border-color:var(--rust-m)}
+.chip.sel{border-color:var(--rust);background:var(--rust-l)}
+.cname{font-size:.78rem;font-weight:500;color:var(--text)}
+.ccnt{font-size:.67rem;color:var(--text3)}
+.divider{display:flex;align-items:center;gap:.75rem;color:var(--text3);font-size:.78rem;margin:.75rem 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border2)}
+.tsel{display:flex;gap:.5rem;flex-wrap:wrap}
+.topt{padding:7px 14px;border:1px solid var(--border2);border-radius:var(--rm);cursor:pointer;font-size:.82rem;font-family:'DM Sans',sans-serif;background:var(--card);color:var(--text);transition:all .12s}
+.topt:hover{border-color:var(--rust-m)}
+.topt.act{background:var(--rust);color:#fff;border-color:var(--rust)}
+.ornament{text-align:center;color:var(--border2);font-size:.9rem;letter-spacing:6px;margin:.75rem 0}
+.fade{animation:F .22s ease}
+@keyframes F{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:.5rem}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem}
+.mode-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.25rem;cursor:pointer;transition:all .15s;text-align:left;width:100%;font-family:'DM Sans',sans-serif}
+.mode-card:hover{border-color:var(--rust);background:var(--rust-l)}
+.mode-title{font-size:.92rem;font-weight:500;margin-bottom:.3rem;color:var(--text)}
+.mode-desc{font-size:.76rem;color:var(--text2);line-height:1.55}
+.handoff{text-align:center;padding:2.5rem 1rem}
+.handoff-check{width:52px;height:52px;border-radius:50%;background:var(--musk-l);border:1px solid var(--musk-b);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:1.2rem;color:var(--musk);font-weight:600}
+.handoff-name{font-family:'Lora',Georgia,serif;font-size:1.7rem;font-weight:400;margin-bottom:.4rem}
+.handoff-sub{font-size:.85rem;color:var(--text2);line-height:1.65;margin-bottom:2rem}
+.turn-pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:.72rem;font-weight:500;letter-spacing:.02em}
+.turn-a{background:var(--musk-l);color:var(--musk);border:1px solid var(--musk-b)}
+.turn-b{background:var(--rose-l);color:var(--rose);border:1px solid var(--rose-b)}
+
+/* Note */
+.note-card{background:#FDFCFA!important;border:1px solid var(--border2);border-radius:var(--r);padding:1rem;margin-bottom:.75rem}
+.note-lbl{font-size:.67rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.4rem;display:block}
+.note-textarea{width:100%;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--rm);font-family:'DM Sans',sans-serif;font-size:.875rem;color:#1C1916;background:#FDFCFA;outline:none;resize:vertical;min-height:72px;line-height:1.6;transition:border-color .13s}
+.note-textarea:focus{border-color:var(--rust)}
+.note-textarea::placeholder{color:var(--text3)}
+
+/* Report */
+.report-item{margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border2)}
+.report-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.report-qnum{font-size:.67rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.3rem}
+.report-q{font-family:'Lora',Georgia,serif;font-size:1.05rem;line-height:1.55;font-style:italic;margin-bottom:.625rem;color:var(--text)}
+.report-agrid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.report-abox{padding:.625rem .75rem;border-radius:var(--rm);border:1px solid var(--border2)}
+.report-abox.a{background:var(--musk-l);border-color:var(--musk-b)}
+.report-abox.b{background:var(--rose-l);border-color:var(--rose-b)}
+.report-aname{font-size:.65rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:.25rem}
+.report-atext{font-size:.82rem;line-height:1.6;word-break:break-word;color:var(--text)}
+.report-note{margin-top:.5rem;padding:.625rem .75rem;border-radius:var(--rm);background:var(--bg2);border:1px solid var(--border2)}
+.report-note-lbl{font-size:.63rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:.2rem}
+.report-note-text{font-size:.82rem;line-height:1.6;color:var(--text);font-style:italic}
+.partner-away{background:var(--rust-l);border:1px solid var(--rust-b);border-radius:var(--rm);padding:.625rem .875rem;font-size:.8rem;color:var(--rust-d);text-align:center;margin-bottom:.75rem;display:none}
+.modal-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(28,25,22,.42);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s}
+.modal-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.5rem 1.375rem;max-width:360px;width:100%;box-shadow:0 16px 48px rgba(28,25,22,.14);transform:translateY(10px) scale(.98);transition:transform .2s ease}
+.modal-overlay.is-open .modal{transform:none}
+.modal-title{font-family:'Lora',Georgia,serif;font-size:1.3rem;font-weight:400;margin-bottom:.45rem;color:var(--text)}
+.modal-body{font-size:.88rem;color:var(--text2);line-height:1.65;margin-bottom:1.35rem}
+.modal-actions{display:flex;gap:.5rem}
+.modal-actions .btn{flex:1;padding:11px 16px}
+.modal-actions .btn-leave{background:var(--rust);color:#fff;border-color:var(--rust)}
+.modal-actions .btn-leave:hover{background:var(--rust-d);border-color:var(--rust-d)}
+.cat-heading{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);margin:1.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--rust-b)}
+.cat-heading:first-child{margin-top:0}
+.skipped-pill{font-size:.75rem;color:var(--text3);font-style:italic}
+.rule{width:32px;height:2px;background:var(--rust);margin-bottom:1.25rem;border-radius:2px}
+
+@media(max-width:420px){.agrid,.mode-grid,.cgrid,.report-agrid{grid-template-columns:1fr}.code{font-size:1.8rem;letter-spacing:.15em}.title{font-size:1.6rem}}
+
+@media print{
+  body{padding:0;background:#fff}
+  .wrap{max-width:100%}
+  .no-print{display:none!important}
+  .report-item{break-inside:avoid}
+  .card{border:1px solid #ddd}
+  .report-abox.a{background:#ede5d8!important;-webkit-print-color-adjust:exact}
+  .report-abox.b{background:#f9edf1!important;-webkit-print-color-adjust:exact}
+  .report-note{background:#f6f3ee!important;-webkit-print-color-adjust:exact}
+  .cat-heading{color:#d85a30!important;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"></div></div>
+<div id="mz-leave-modal" class="modal-overlay no-print" aria-hidden="true" role="presentation">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mz-leave-modal-title">
+    <h2 id="mz-leave-modal-title" class="modal-title">Leave session?</h2>
+    <p class="modal-body">Your partner will be notified that you left. You can start a new session anytime from the home screen.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="mz-leave-cancel">Stay in session</button>
+      <button type="button" class="btn btn-leave" id="mz-leave-confirm">Leave session</button>
+    </div>
+  </div>
+</div>
+<script>
+const CATS=[
+{id:'icebreakers',name:'Ice Breakers',qs:["Someone walks into the room and you smile from ear to ear — who is that person?","What is the last good laugh you had?","Have you ever had any pets?","Who was your favorite teacher and why?","Who is one of your best friends? What do you like about them?","What is your first/oldest memory?","Which would you choose — dishes or laundry?","If you were a superhero, what would your power be?","What are your main hobbies?","What is one awesome thing about your job/career and one difficult thing about it?","What are your thoughts on social media? Mention some pros and cons.","What's the best thing about being you?","What has been a defining moment in your life?","Would you rather be rich and miserable or poor and happy?","What are your educational goals?","What are your career aspirations?","What makes you most joyful? What do you do when you are joyful?","What makes you most insecure? How do you handle your insecurities?","What is your greatest limitation?","What is your greatest strength?","Where would you like to be in life 1 year from now? 5 years? 10 years?"]},
+{id:'leisure',name:'Entertainment & Leisure',qs:["What would be the perfect weekday evening to you?","What do you like to do on the weekends?","What are your top 3 hobbies/leisure activities?","What is an activity you've always wanted to do but haven't had the chance to?","What are some hobbies you want to pursue with your future spouse?","How important is spending time with friends to you?","How important is spending time alone to you?","Do you enjoy traveling?","What was your favorite trip? And why was it so memorable?","What is your ideal local day/weekend trip?","How often would you like to travel?","Where would you like to travel?","How would you feel about me going on a trip with my friends for a couple of days?","What would we do if we both had a break from work but had different ideas on how to spend it?"]},
+{id:'work',name:'Work & Community',qs:["What was the first job you had?","Where have you volunteered before?","What has your favorite job/volunteer experience been?","What was your least favorite job/volunteer experience?","Who was your favorite supervisor/boss?","Who was your least favorite supervisor/boss?","Are you working in your chosen field?","How many hours a week do you work?","How many hours a week will you work in your desired field?","What does your job entail — do you travel for business, work from home, or anything unusual?","What is your dream job?","Have you ever been called a workaholic?","Would you consider yourself a perfectionist?","Have you ever been fired?","Have you ever quit a job suddenly? Have you changed jobs a lot?","Do you consider your work a career or just a job?","What is your retirement plan?","Are there any projects you are passionate about?","Describe how you typically spend your time in a week."]},
+{id:'religion',name:'Religion',qs:["Growing up, how did you learn about Islam?","What were some positives and negatives regarding how you were taught about Islam?","If you had negative experiences, what can we do to learn about Islam in an encouraging environment?","What role does Islam play in your life now?","How is your relationship with Allah?","What are ways you could improve your relationship with Allah?","What is your opinion of Allah?","Do you believe Allah is a loving God?","What reminds you of the mercy of Allah?","What is a moment where your faith was strengthened?","What is a moment that tested you in your faith?","What is a lesson you have learned from the Prophet Muhammad (ﷺ)?","How can you incorporate more mercy into your life?","What is your biggest struggle when it comes to Islam?","How often do you pray (salah)?","Is it common for you to delay or miss prayer?","If you won't be home until prayer time ends, what are you likely to do?","What would you like to improve about your prayer?","How often do you make dua?","How often do you read the Quran?","Do you ever read a translation of the Quran?","How do you improve your knowledge of Islam?","How often do you go to the masjid?","Who are the greatest positive Islamic influences in your life?"]},
+{id:'communication',name:'Communication & Conflict',qs:["Would you want to go through a premarital counseling course?","Would you be willing to go to marriage counseling if we were having marital problems?","If we have a disagreement we cannot overcome, who would you want us to go to for counseling?","What do you find easier to convey: your thoughts or feelings?","When you need to apologize, do you rush to apologize or give the person time and space first?","How do you handle disagreements? Share an example of how you've worked through one.","Would you rather stay silent about an issue in fear that a larger argument may arise?","Do you emotionally rush into conversations hoping to resolve a situation?","Would you rather discuss issues as they arise or wait until you have a few problems?","When a problem arises, do you want to fix it immediately or take time and space?","Have you ever had to help two parties reconcile?","If there is a disagreement between me and your family, how would you handle it?","How would you communicate if you are dissatisfied emotionally and/or physically?","What is the best way to handle disagreements in a marriage?","How can I be better at communicating with you?"]},
+{id:'love',name:'Love & Relationship',qs:["What excites you about getting married?","What is your biggest fear about marriage?","How do you show your love for those you care about?","What are ways you feel loved by others?","What are 3 strengths in your family you would want to emulate in your marriage?","What are 3 weaknesses in your family you would NOT want to emulate in your marriage?","What would a loving marriage look like to you?","How do you think life would change if we got married?","What is the best thing about marriage?","What is the worst thing about marriage?","What are your thoughts on having a 1-on-1 meal with someone of the opposite gender?","Would you ever have a private heartfelt conversation with someone of the opposite gender?","What do you believe are causes of physical cheating? How can it be prevented?","What do you believe are causes of emotional cheating? How can it be prevented?","What are ways you would maintain the love and connection with your spouse?","What are your thoughts on both emotional and physical forms of cheating?","What are your thoughts on friends of the opposite gender?"]},
+{id:'household',name:'Household',qs:["Where do you spend most of your time in your home?","Where do your family members spend most of their time at home?","Where do you want to live?","Do you prefer urban, suburban, or rural settings?","What kind of home do you envision for the first few years of marriage?","Would you consider moving if I had to relocate for my job?","Would you ever consider living with family?","What takes priority for you: work or family?","How often do you cook?","Are you a do-it-yourselfer, or would you rather hire professionals?","Do you prefer to clean your own home or hire a housekeeper?","What chores do you currently do around your home?","What are chores you dread doing?","What are chores that MUST get done?","Do you believe roles should be filled by the person best equipped, even if unconventional?","How would household chores be distributed?","What do you believe the role of a wife is?","What do you believe the role of a husband is?","How often do you like to have family/friends over?","What do you like to do when your family/friends are together?","Describe your hosting style when guests are over.","What are some MUSTs at a gathering you are hosting?","What are some MUST NOTs at a gathering you are hosting?","How often do you have out-of-town guests stay with you?","What is an acceptable amount of days for a guest to stay over?"]},
+{id:'family',name:'Family & Extended Family',qs:["Are you closer to your mother or father? Why?","What is your favorite thing about your mom?","What is your favorite thing about your dad?","Which of your siblings are you closest with? Why?","What is your favorite thing about your siblings?","Are you close to your grandparents?","Are you close to your uncles and aunts?","Are you close to your cousins?","How often would you want to visit your family?","How often will your family visit us?","How often would you want my family to visit?","How often would you want to visit my family?","How would you handle holiday family visits?","How much influence do your parents still have over your decisions?","What role would your parents play in your marital life?","What would your course of action be if your parents and spouse had a disagreement?","What would your course of action be if your parents wanted you to do one thing, but your spouse wanted the opposite?","Are there any family disputes that might affect your spouse?","If your parents couldn't take care of themselves, would you take them in?","If my parents couldn't take care of themselves, would you mind taking them in?"]},
+{id:'children',name:'Children',qs:["How many kids do you want?","How far apart do you want kids?","What are your thoughts on family planning/birth control?","What values do you want to instill in your children?","How much say do children have in a family?","How comfortable are you around children?","Would you put your children in private, Islamic, public, or home school?","What are your thoughts on adoption?","Would you be willing to adopt if we couldn't have kids?","Would you be willing to seek medical treatment if we couldn't have kids naturally?","Would you want someone to stay home with the kids or use daycare?","Would you be opposed to having our parents watch the children so we can spend time alone?","How involved do you want grandparents to be in our parenting?","What if our children don't want to go to college?","How do you feel about paying for your kid's college education?","How were you disciplined and what kind of effect did it have on you?","How do you want to discipline your kids?","Do you believe it's OK to discipline your child in public?"]},
+{id:'finances',name:'Handling Finances',qs:["What is the most you would be willing to spend on a meal?","What is the most you would be willing to spend on shoes?","What is the most you would be willing to spend on clothing?","How often do you buy new electronic devices?","What is the most you would be willing to spend on a hotel?","What is the most you would be willing to spend on a trip?","What is the most you would be willing to spend on a car?","What is the most you would be willing to spend on a house?","What are your views on saving money?","What are your views on spending money?","Do you have a budget you stick to?","How do you feel about debt?","Do you have any debt?","How important is it for you to make a lot of money?","What is your annual income?","How important is it to contribute time or money to charity?","Which charities do you like to support? How much of your income do you donate?","Do you pay alimony or child support?","Have you ever been taken advantage of financially?","Would you be fine with separate and/or joint bank accounts after marriage?","What if we both want something but can't afford both?","Do you plan to rent or buy a home after marriage?","What do you like to spend your money on the most?","Do you feel it is important to save for retirement?","What are your thoughts on a dual income household vs. just the husband working?","Would you be willing to get a second job if we had financial problems?","What if a family member wants to borrow a large sum of money?","Who will take care of the financial matters of the household?"]},
+{id:'health',name:'Health & Wellness',qs:["What kind of physical activity do you do in the week?","What physical activity would you like to do more of?","Are you willing to exercise together to improve our health?","How important is it that you always look your best?","How important is your spouse's appearance to you?","Are you self-conscious about your looks?","When you were younger, were you self-conscious about your looks?","Do you worry about getting old or losing your looks?","Is weight control important to you?","Is your spouse's weight important to you? What would your reaction be if your partner gained significant weight?","What is your diet like?","What would you like to remove from your diet?","What would you like to add to your diet?","Have you ever suffered from an eating disorder?","If I had to change my diet because of medical concerns, would you be willing to change yours?","Do you have health insurance?","Do you have any physical illnesses you are aware of?","Are you ever reluctant to go to a doctor?","Do you have any mental illnesses you are aware of?","Would you be opposed to mental health treatment?","Do you have a family history of diseases or genetic abnormalities?","What is your medical family history?","Do you have any sexually transmitted infections or diseases?","Have you ever been physically abused?","Have you ever been emotionally abused?","Have you ever been sexually abused?","Have you ever been in a serious accident?","What is the most traumatic incident in your life?","If any previous abuse causes mistrust in your marriage, would you be willing to go to counseling?","How would you define addiction?","Have you ever been addicted to something?","Do you smoke? Have you tried stopping?","Do you do hookah? Have you tried stopping?","Do you drink alcohol? Have you tried stopping?","Have you ever fought alcohol addiction?","Do you do drugs? Have you tried stopping?","Have you ever fought drug addiction?","Do you take any medication that has side effects?","Do you watch pornography?","Have you ever fought pornography addiction?"]},
+{id:'previous',name:'Previous Marriage/Engagement',qs:["Have you been engaged before?","How long were you engaged?","What were reasons you got engaged to that individual?","What were reasons for breaking off the engagement?","How do you think you handled breaking off the engagement?","Are you still emotionally invested in that individual?","Does the engagement still bring up hurtful emotions for you?","Have you been married before? If so, are you divorced or widowed?","How do you think you handled the loss?","How long were you married?","Did you ever seek out marital counseling?","Do you have any children?","If so, what role does your ex play in the lives of your children?","What were some successes of that relationship?","What were some challenges that led to divorce?","If trauma from your past relationship begins affecting your current relationship, would you be open to counseling?"]}
+];
+
+const API_BASE='';
+
+const api={
+  async req(path,opt={}){
+    const r=await fetch(API_BASE+path,{headers:{'Content-Type':'application/json'},...opt});
+    if(!r.ok){
+      let msg=r.statusText;
+      try{const e=await r.json();msg=e.detail||msg}catch(_){}
+      throw new Error(typeof msg==='string'?msg:JSON.stringify(msg));
+    }
+    return r.json();
+  },
+  createSession(body){return this.req('/api/v1/sessions',{method:'POST',body:JSON.stringify(body)})},
+  joinSession(code,nameB){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/join`,{method:'POST',body:JSON.stringify({nameB})})},
+  getSession(code,role){const q=role?`?role=${encodeURIComponent(role)}`:'';return this.req(`/api/v1/sessions/${encodeURIComponent(code)}${q}`)},
+  leaveSession(code,role){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/leave`,{method:'POST',body:JSON.stringify({role})})},
+  patchSession(code,body){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}`,{method:'PATCH',body:JSON.stringify(body)})},
+  putAnswer(code,idx,body){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/answers/${idx}`,{method:'PUT',body:JSON.stringify(body)})},
+  getAnswer(code,idx){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/answers/${idx}`)},
+  putNote(code,idx,note){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/notes/${idx}`,{method:'PUT',body:JSON.stringify({note})})},
+  putBookmark(code,idx,bookmarked){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/bookmarks/${idx}`,{method:'PUT',body:JSON.stringify({bookmarked})})},
+  putHistory(code,history){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/history`,{method:'PUT',body:JSON.stringify({history})})},
+  appendHistory(code,entry){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/history`,{method:'POST',body:JSON.stringify({entry})})},
+  aiFollowup(code,idx,body){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/ai/${idx}`,{method:'POST',body:JSON.stringify(body)})},
+  getAi(code,idx){return this.req(`/api/v1/sessions/${encodeURIComponent(code)}/ai/${idx}`).then(d=>d.aiQuestion||'')}
+};
+
+async function syncHistory(){if(!S.roomCode||!S.history.length)return;try{await api.putHistory(S.roomCode,S.history)}catch(_){}}
+async function pullHistory(){if(!S.roomCode)return;try{const room=await api.getSession(S.roomCode,S.role);if(room.history?.length)S.history=room.history}catch(_){}}
+
+function partnerLastSeen(room){return S.role==='A'?room.lastSeenB:room.lastSeenA}
+function checkPartnerPresence(room){
+  if(!room||!S.role)return'ok';
+  if(room.phase==='abandoned')return'left';
+  if(room.leftBy&&room.leftBy!==S.role)return'left';
+  if(S.role==='A'&&!room.bJoined&&!room.leftBy)return'waiting';
+  const seen=partnerLastSeen(room);
+  if(seen==null||seen===undefined){
+    if(room.leftBy)return'left';
+    return S.role==='A'?(room.bJoined?'away':'waiting'):'ok';
+  }
+  if(Date.now()-seen>PARTNER_IDLE_MS)return'away';
+  return'ok';
+}
+function updatePartnerPresenceUI(room){
+  const status=checkPartnerPresence(room);
+  S.partnerPresence=status;
+  const awayEl=document.getElementById('mz-partner-away');
+  if(awayEl){
+    const msg=status==='left'?'Partner left the session.':status==='away'?'Partner may have left.':'';
+    awayEl.style.display=msg?'block':'none';
+    awayEl.textContent=msg;
+  }
+  if(S.screen==='sep-wait'&&S.role==='A'&&!room.bJoined)S.partnerName='';
+}
+function sepLeaveBtn(){return`<button type="button" class="btn btn-full no-print" style="margin-top:.75rem;font-size:.82rem;color:var(--text3)" onclick="openLeaveModal()">Leave session</button>`}
+function openLeaveModal(){
+  const m=document.getElementById('mz-leave-modal');
+  if(!m)return;
+  m.classList.add('is-open');
+  m.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  document.getElementById('mz-leave-cancel')?.focus();
+}
+function closeLeaveModal(){
+  const m=document.getElementById('mz-leave-modal');
+  if(!m)return;
+  m.classList.remove('is-open');
+  m.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+async function confirmLeaveRoom(){
+  closeLeaveModal();
+  stopPoll();stopCD();
+  if(S.roomCode&&S.role){try{await api.leaveSession(S.roomCode,S.role)}catch(_){}}
+  resetAll();
+}
+function leaveRoom(){openLeaveModal()}
+async function endSession(){if(!S.roomCode)return;try{await api.patchSession(S.roomCode,{phase:'done'});await pullHistory()}catch(_){}}
+
+let S={
+  screen:'landing',mode:null,
+  selCats:new Set(['icebreakers','religion','love','communication']),
+  timerSec:180,qList:[],idx:0,
+  nameA:'',nameB:'',sdPhase:'A',sdAAnswer:'',sdBAnswer:'',
+  role:null,myName:'',partnerName:'',roomCode:'',
+  myAns:'',partnerAns:'',iSub:false,partnerSub:false,
+  timeLeft:0,pollId:null,cdId:null,history:[],currentNote:'',qCount:0,aiQuestion:'',aiLoading:false,
+  partnerPresence:'ok'
+};
+
+const PARTNER_IDLE_MS=30000;
+
+function genCode(){const c='BCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:6},()=>c[Math.floor(Math.random()*c.length)]).join('')}
+function buildQL(ids){const l=[];for(const id of ids){const cat=CATS.find(c=>c.id===id);if(!cat)continue;for(const q of cat.qs)l.push({cat:cat.name,text:q})}return l}
+function stopPoll(){if(S.pollId){clearInterval(S.pollId);S.pollId=null}}
+function stopCD(){if(S.cdId){clearInterval(S.cdId);S.cdId=null}}
+function startPoll(fn,ms=2500){stopPoll();S.pollId=setInterval(fn,ms)}
+function fmt(s){return`${Math.floor(s/60)}:${(s%60).toString().padStart(2,'0')}`}
+function goTo(sc){S.screen=sc;render()}
+function catCount(){return[...S.selCats].reduce((n,id)=>n+(CATS.find(c=>c.id===id)?.qs.length||0),0)}
+function catChips(){return CATS.map(c=>`<div class="chip${S.selCats.has(c.id)?' sel':''}" data-cat="${c.id}"><span><span class="cname">${c.name}</span><br><span class="ccnt">${c.qs.length} questions</span></span></div>`).join('')}
+function timerOpts(){return[60,120,180,300].map(s=>`<button class="topt${S.timerSec===s?' act':''}" data-sec="${s}">${s===60?'1 min':s===120?'2 min':s===180?'3 min':'5 min'}</button>`).join('')}
+function sampleQL(list,count){
+  if(!count||count>=list.length)return list;
+  const byCat={};
+  list.forEach(q=>{if(!byCat[q.cat])byCat[q.cat]=[];byCat[q.cat].push(q)});
+  const cats=Object.values(byCat);
+  const perCat=Math.floor(count/cats.length);
+  const rem=count%cats.length;
+  const result=[];
+  cats.forEach((qs,i)=>result.push(...qs.slice(0,perCat+(i<rem?1:0))));
+  return result;
+}
+function countOpts(){
+  return[15,30,60,0].map(n=>{
+    const label=n===0?'All':n===15?'Quick · 15':n===30?'Medium · 30':'Deep · 60';
+    return`<button class="topt${S.qCount===n?' act':''}" data-count="${n}">${label}</button>`;
+  }).join('');
+}
+function backBtn(d){return`<button class="btn no-print" style="padding:7px 13px;margin-bottom:1.25rem" onclick="goTo('${d}')">← Back</button>`}
+async function pushHistory(q,aA,aB,skipped=false){
+  const entry={cat:q.cat,question:q.text,answerA:aA,answerB:aB,nameA:S.nameA||S.myName,nameB:S.nameB||S.partnerName,skipped,note:'',aiQuestion:'',bookmarked:false};
+  S.history.push(entry);
+  if(S.roomCode){try{await api.appendHistory(S.roomCode,entry)}catch(_){}}
+}
+async function saveNote(){
+  const note=document.getElementById('mz-note')?.value?.trim()||'';
+  if(S.history.length>0)S.history[S.history.length-1].note=note;
+  if(S.roomCode){try{await api.putNote(S.roomCode,S.idx,note);await syncHistory()}catch(_){}}
+}
+
+async function fetchAIQuestion(){
+  if(S.aiLoading||S.aiQuestion)return;
+  S.aiLoading=true;
+  const btn=document.getElementById('mz-ai-btn');
+  if(btn){btn.disabled=true;btn.textContent='Thinking...'}
+  const h=S.history[S.history.length-1];
+  if(!h){S.aiLoading=false;return}
+  try{
+    if(!S.roomCode)throw new Error('no session');
+    const data=await api.aiFollowup(S.roomCode,S.idx,{
+      question:h.question,answerA:h.answerA,answerB:h.answerB,nameA:h.nameA,nameB:h.nameB
+    });
+    S.aiQuestion=data.aiQuestion||'';
+    if(S.history.length>0)S.history[S.history.length-1].aiQuestion=S.aiQuestion;
+  }catch(e){S.aiQuestion=''}
+  S.aiLoading=false;
+  render();
+}
+
+async function toggleBookmark(){
+  if(!S.history.length)return;
+  const h=S.history[S.history.length-1];
+  h.bookmarked=!h.bookmarked;
+  if(S.roomCode){try{await api.putBookmark(S.roomCode,S.idx,h.bookmarked);await syncHistory()}catch(_){}}
+  const btn=document.getElementById('mz-bk-btn');
+  if(btn){
+    btn.className='btn btn-bk'+(h.bookmarked?' active':'');
+    btn.textContent=h.bookmarked?'★ Revisit this':'☆ Revisit this';
+  }
+}
+
+async function sdStart(){
+  const na=document.getElementById('mz-na')?.value?.trim();
+  const nb=document.getElementById('mz-nb')?.value?.trim();
+  if(!na||!nb){alert('Please enter both names.');return}
+  if(S.selCats.size===0){alert('Please select at least one category.');return}
+  const catOrder=CATS.map(c=>c.id).filter(id=>S.selCats.has(id));
+  const qList=sampleQL(buildQL(catOrder),S.qCount);
+  try{
+    const room=await api.createSession({mode:'same_device',nameA:na,nameB:nb,catOrder,timerSec:S.timerSec,qCount:S.qCount,qList});
+    S.roomCode=room.code;S.nameA=na;S.nameB=nb;S.history=room.history||[];S.currentNote='';
+    S.qList=room.qList;S.idx=0;S.sdPhase='A';S.sdAAnswer='';S.sdBAnswer='';S.timeLeft=S.timerSec;
+    goTo('sd-q');sdTimer();
+  }catch(e){alert('Could not start session. Check your connection and try again.')}
+}
+
+function sdTimer(){
+  stopCD();const dur=S.timerSec;const start=Date.now();
+  S.cdId=setInterval(()=>{
+    const left=Math.max(0,dur-Math.floor((Date.now()-start)/1000));S.timeLeft=left;
+    const ne=document.getElementById('mz-tn'),fe=document.getElementById('mz-tf');
+    if(ne){ne.textContent=fmt(left);ne.className='tnum'+(left<=30?' urg':'')}
+    if(fe){fe.style.width=((left/dur)*100)+'%';fe.className='tfill'+(left<=30?' urg':'')}
+    if(left===0){stopCD();sdAutoSub()}
+  },1000);
+}
+
+async function sdAutoSub(){
+  const ta=document.getElementById('mz-ta');const ans=ta?ta.value.trim():'';
+  if(S.sdPhase==='A'){
+    S.sdAAnswer=ans||'—';
+    if(S.roomCode){try{await api.putAnswer(S.roomCode,S.idx,{a:S.sdAAnswer,aSub:true});await api.patchSession(S.roomCode,{sdAAnswer:S.sdAAnswer,sdPhase:'handoff'})}catch(_){}}
+    goTo('sd-handoff');
+  }else{
+    S.sdBAnswer=ans||'—';
+    if(S.roomCode){try{await api.putAnswer(S.roomCode,S.idx,{b:S.sdBAnswer,bSub:true});await api.patchSession(S.roomCode,{sdBAnswer:S.sdBAnswer,phase:'reveal'})}catch(_){}}
+    await pushHistory(S.qList[S.idx],S.sdAAnswer,S.sdBAnswer);goTo('sd-reveal');
+  }
+}
+
+async function sdSubmitA(){
+  const ta=document.getElementById('mz-ta');const ans=ta?ta.value.trim():'';
+  if(!ans){alert('Please write your answer before submitting.');return}
+  stopCD();S.sdAAnswer=ans;
+  if(S.roomCode){try{await api.putAnswer(S.roomCode,S.idx,{a:ans,aSub:true});await api.patchSession(S.roomCode,{sdAAnswer:ans,sdPhase:'handoff'})}catch(_){}}
+  goTo('sd-handoff');
+}
+
+async function sdReady(){
+  S.sdPhase='B';S.sdBAnswer='';S.timeLeft=S.timerSec;
+  if(S.roomCode){try{await api.patchSession(S.roomCode,{sdPhase:'B',sdBAnswer:''})}catch(_){}}
+  goTo('sd-q');sdTimer();
+}
+
+async function sdSubmitB(){
+  const ta=document.getElementById('mz-ta');const ans=ta?ta.value.trim():'';
+  if(!ans){alert('Please write your answer before submitting.');return}
+  stopCD();S.sdBAnswer=ans;
+  if(S.roomCode){try{await api.putAnswer(S.roomCode,S.idx,{b:ans,bSub:true});await api.patchSession(S.roomCode,{sdBAnswer:ans,phase:'reveal'})}catch(_){}}
+  await pushHistory(S.qList[S.idx],S.sdAAnswer,S.sdBAnswer);goTo('sd-reveal');
+}
+
+async function sdNext(){
+  await saveNote();S.currentNote='';S.aiQuestion='';S.aiLoading=false;
+  const ni=S.idx+1;
+  if(ni>=S.qList.length){await endSession();goTo('done');return}
+  S.idx=ni;S.sdPhase='A';S.sdAAnswer='';S.sdBAnswer='';S.timeLeft=S.timerSec;
+  if(S.roomCode){try{await api.patchSession(S.roomCode,{idx:ni,sdPhase:'A',sdAAnswer:'',sdBAnswer:'',phase:'answering',startedAt:Date.now()})}catch(_){}}
+  goTo('sd-q');sdTimer();
+}
+
+async function sdSkip(){if(!confirm('Skip this question?'))return;stopCD();await pushHistory(S.qList[S.idx],'—','—',true);await sdNext()}
+
+// ─── Separate Device ─────────────────────────────────────
+
+async function gRoom(){if(!S.roomCode)return null;return api.getSession(S.roomCode,S.role||undefined)}
+async function sRoom(d){
+  if(!S.roomCode)return null;
+  const patch={};
+  for(const k of ['phase','idx','startedAt','nameB','bJoined','aJoined'])if(d[k]!==undefined)patch[k]=d[k];
+  return api.patchSession(S.roomCode,patch);
+}
+async function gAns(i){return api.getAnswer(S.roomCode,i)}
+async function sAns(i,d){return api.putAnswer(S.roomCode,i,d)}
+
+async function createRoom(){
+  const name=document.getElementById('mz-na')?.value?.trim();
+  if(!name){alert('Please enter your name.');return}
+  if(S.selCats.size===0){alert('Please select at least one category.');return}
+  const catOrder=CATS.map(c=>c.id).filter(id=>S.selCats.has(id));
+  const qList=sampleQL(buildQL(catOrder),S.qCount);
+  try{
+    const room=await api.createSession({mode:'separate',nameA:name,catOrder,timerSec:S.timerSec,qCount:S.qCount,qList});
+    S.roomCode=room.code;S.qList=room.qList;S.history=room.history||[];S.currentNote='';S.mode='sep';
+    S.role='A';S.myName=name;goTo('sep-wait');pollWait();
+  }catch(e){alert('Could not create room. Check your connection and try again.')}
+}
+
+async function joinRoom(){
+  const code=document.getElementById('mz-ci')?.value?.trim().toUpperCase();
+  const name=document.getElementById('mz-nb2')?.value?.trim();
+  if(!code||code.length<4){alert('Please enter a valid room code.');return}
+  if(!name){alert('Please enter your name.');return}
+  try{
+    const room=await api.joinSession(code,name);
+    S.mode='sep';S.role='B';S.myName=name;S.roomCode=room.code;S.currentNote='';
+    await routeSeparateSession(room);
+  }catch(e){alert(e.message||'Room not found. Double-check the code and try again.')}
+}
+
+function applyRoomState(room){
+  S.idx=room.idx;
+  S.timerSec=room.timerSec;
+  if(room.qList?.length)S.qList=room.qList;
+  if(room.nameA)S.nameA=room.nameA;
+  if(room.nameB)S.nameB=room.nameB;
+  S.partnerName=S.role==='A'?(room.nameB||''):room.nameA;
+  if(room.history?.length)S.history=room.history;
+}
+function answerSlotFromRoom(room,idx){
+  const slot=room.answers?.[String(idx)];
+  if(!slot)return null;
+  return{a:slot.a??'',b:slot.b??'',aSub:!!slot.aSub,bSub:!!slot.bSub};
+}
+async function resolveAnswerSlot(room,idx){
+  return answerSlotFromRoom(room,idx)||await gAns(idx)||{a:'',b:'',aSub:false,bSub:false};
+}
+async function enterQFromRoom(room){
+  stopPoll();stopCD();
+  applyRoomState(room);
+  S.partnerName=S.role==='A'?(room.nameB||''):room.nameA;
+  const slot=await resolveAnswerSlot(room,room.idx);
+  if(S.role==='A'){
+    S.myAns=slot.a||'';
+    S.iSub=!!slot.aSub;
+    S.partnerSub=!!slot.bSub;
+  }else{
+    S.myAns=slot.b||'';
+    S.iSub=!!slot.bSub;
+    S.partnerSub=!!slot.aSub;
+  }
+  S.partnerAns='';
+  S.currentNote=room.notes?.[String(room.idx)]||'';
+  S.aiQuestion=room.aiQuestions?.[String(room.idx)]||'';
+  S.aiLoading=false;
+  goTo('sep-q');
+  sepTimer(room.startedAt||Date.now(),S.timerSec);
+  updatePartnerPresenceUI(room);
+  updatePS();
+  pollQ();
+}
+async function enterRevealFromRoom(room){
+  stopPoll();stopCD();
+  applyRoomState(room);
+  const slot=await resolveAnswerSlot(room,room.idx);
+  S.myAns=S.role==='A'?(slot.a||'—'):(slot.b||'—');
+  S.partnerAns=S.role==='A'?(slot.b||'—'):(slot.a||'—');
+  S.partnerName=S.role==='A'?(room.nameB||''):room.nameA;
+  S.currentNote=room.notes?.[String(room.idx)]||'';
+  S.aiQuestion=room.aiQuestions?.[String(room.idx)]||'';
+  const q=S.qList[room.idx];
+  const exists=q&&S.history.some(h=>h.question===q.text);
+  if(q&&!exists){
+    const aAns=S.role==='A'?S.myAns:S.partnerAns;
+    const bAns=S.role==='A'?S.partnerAns:S.myAns;
+    await pushHistory(q,aAns,bAns);
+  }else await pullHistory();
+  goTo('sep-reveal');
+  updatePartnerPresenceUI(room);
+  pollReveal();
+}
+async function routeSeparateSession(room){
+  applyRoomState(room);
+  if(S.role==='A')S.partnerName=room.bJoined?(room.nameB||''):'';
+  if(room.phase==='done'){
+    stopPoll();stopCD();
+    await pullHistory();
+    goTo('done');
+    return;
+  }
+  if(room.phase==='abandoned'){
+    stopPoll();
+    goTo('sep-wait');
+    updatePartnerPresenceUI(room);
+    updateSepWaitUI();
+    pollWait();
+    return;
+  }
+  if(room.phase==='reveal'){
+    await enterRevealFromRoom(room);
+    return;
+  }
+  if(room.phase==='answering'){
+    await enterQFromRoom(room);
+    return;
+  }
+  if(S.role==='A'&&room.bJoined&&!room.leftBy){
+    const updated=await api.patchSession(S.roomCode,{phase:'answering',startedAt:Date.now()});
+    await enterQFromRoom({...room,...updated,phase:'answering',startedAt:updated.startedAt??Date.now()});
+    return;
+  }
+  goTo('sep-wait');
+  updatePartnerPresenceUI(room);
+  updateSepWaitUI();
+  pollWait();
+}
+
+function updateSepWaitUI(){
+  const el=document.getElementById('mz-partner-status');
+  if(!el)return;
+  let html;
+  if(S.partnerPresence==='left')html=`<span class="dot" style="background:var(--danger)"></span>Partner left the session`;
+  else if(S.partnerPresence==='away')html=`<span class="dot" style="background:var(--danger)"></span>Partner may have left`;
+  else html=S.partnerName
+    ?`<span class="dot on"></span><strong>${S.partnerName}</strong> — connected`
+    :`<span class="dot pulse on"></span>Waiting for partner...`;
+  if(el.innerHTML!==html)el.innerHTML=html;
+}
+
+async function pollWait(){
+  startPoll(async()=>{
+    const room=await gRoom();if(!room)return;
+    if(S.screen!=='sep-wait')return;
+    if(room.phase==='abandoned'){
+      updatePartnerPresenceUI(room);
+      updateSepWaitUI();
+      return;
+    }
+    if(S.role==='A')S.partnerName=room.bJoined?(room.nameB||''):'';
+    updatePartnerPresenceUI(room);
+    if(room.phase!=='waiting'||(S.role==='A'&&room.bJoined&&!room.leftBy)){
+      await routeSeparateSession(room);
+      return;
+    }
+    updateSepWaitUI();
+  });
+}
+
+async function enterQ(room){await enterQFromRoom(room);}
+
+function sepTimer(startedAt,dur){
+  stopCD();
+  S.cdId=setInterval(()=>{
+    const left=Math.max(0,dur-Math.floor((Date.now()-startedAt)/1000));S.timeLeft=left;
+    const ne=document.getElementById('mz-tn'),fe=document.getElementById('mz-tf');
+    if(ne){ne.textContent=fmt(left);ne.className='tnum'+(left<=30?' urg':'')}
+    if(fe){fe.style.width=((left/dur)*100)+'%';fe.className='tfill'+(left<=30?' urg':'')}
+    if(left===0){stopCD();if(!S.iSub)submitAns(true);setTimeout(()=>{if(S.screen==='sep-q')forceReveal()},2200)}
+  },1000);
+}
+
+async function pollQ(){
+  startPoll(async()=>{
+    const room=await gRoom();if(!room)return;
+    updatePartnerPresenceUI(room);
+    if(room.phase==='abandoned'){stopPoll();stopCD();return}
+    if(room.phase==='reveal'&&S.screen==='sep-q'){stopPoll();stopCD();await loadReveal(room);return}
+    if(room.phase==='answering'&&room.idx!==S.idx){stopPoll();stopCD();await enterQFromRoom(room);return}
+    if(room.phase==='done'){stopPoll();stopCD();goTo('done');return}
+    const ans=await gAns(S.idx);
+    if(ans){
+      S.partnerSub=ans[S.role==='A'?'bSub':'aSub']||false;updatePS();
+      if(ans.aSub&&ans.bSub&&S.screen==='sep-q'){
+        stopPoll();stopCD();const upd={...room,phase:'reveal'};await sRoom(upd);await loadReveal(upd);
+      }
+    }
+  });
+}
+
+function updatePS(){
+  const el=document.getElementById('mz-ps');if(!el)return;
+  if(S.partnerPresence==='left'||S.partnerPresence==='away'){
+    el.innerHTML=`<span class="dot urg" style="background:var(--danger)"></span>${S.partnerPresence==='left'?'Partner left':'Partner may have left'}`;
+    return;
+  }
+  el.innerHTML=S.partnerSub
+    ?`<span class="dot sub"></span>${S.partnerName||'Partner'} submitted`
+    :`<span class="dot pulse on"></span>${S.partnerName||'Partner'} is writing...`;
+}
+
+async function submitAns(forced=false){
+  if(S.iSub)return;
+  const ans=forced?(S.myAns||'—'):S.myAns;
+  if(!forced&&!ans.trim()){alert('Please write your answer before submitting.');return}
+  S.myAns=ans;S.iSub=true;
+  const ex=await gAns(S.idx)||{a:'',b:'',aSub:false,bSub:false};
+  ex[S.role==='A'?'a':'b']=ans;ex[S.role==='A'?'aSub':'bSub']=true;await sAns(S.idx,ex);
+  const btn=document.getElementById('mz-sb'),ta=document.getElementById('mz-ta');
+  if(btn){btn.disabled=true;btn.textContent='Submitted'}if(ta)ta.disabled=true;
+  if(S.partnerSub){stopPoll();stopCD();const room=await gRoom();await sRoom({...room,phase:'reveal'});await loadReveal(room)}
+}
+
+async function forceReveal(){
+  if(S.screen!=='sep-q')return;stopPoll();stopCD();
+  const room=await gRoom();if(!room)return;
+  if(room.phase==='answering')await sRoom({...room,phase:'reveal'});
+  await loadReveal(room);
+}
+
+async function loadReveal(room){
+  const ans=await gAns(S.idx)||{a:'',b:''};
+  S.myAns=S.role==='A'?(ans.a||'—'):(ans.b||'—');
+  S.partnerAns=S.role==='A'?(ans.b||'—'):(ans.a||'—');
+  S.partnerName=S.role==='A'?room.nameB:room.nameA;
+  const aAns=S.role==='A'?S.myAns:S.partnerAns;
+  const bAns=S.role==='A'?S.partnerAns:S.myAns;
+  S.currentNote=room.notes?.[String(S.idx)]||'';
+  const q=S.qList[S.idx];
+  const exists=S.history.some(h=>h.question===q.text);
+  if(!exists)await pushHistory(q,aAns,bAns);
+  else await pullHistory();
+  goTo('sep-reveal');pollReveal();
+}
+
+async function pollReveal(){
+  startPoll(async()=>{
+    const room=await gRoom();if(!room)return;
+    updatePartnerPresenceUI(room);
+    if(room.phase==='abandoned'){stopPoll();return}
+    if(room.phase==='answering'&&room.idx!==S.idx){stopPoll();S.currentNote='';await enterQFromRoom(room);return}
+    else if(room.phase==='done'){stopPoll();goTo('done');return}
+    const saved=room.notes?.[String(S.idx)];
+    if(saved!==undefined&&saved!==S.currentNote){
+      S.currentNote=saved;
+      const ta=document.getElementById('mz-note');
+      if(ta&&document.activeElement!==ta)ta.value=saved;
+    }
+    if(S.history.length>0){
+      const savedBk=room.bookmarks?.[String(S.idx)];
+      if(savedBk!==undefined){
+        const h=S.history[S.history.length-1];
+        if(h.bookmarked!==savedBk){h.bookmarked=savedBk;
+          const btn=document.getElementById('mz-bk-btn');
+          if(btn){btn.className='btn btn-bk'+(savedBk?' active':'');btn.textContent=savedBk?'★ Revisit this':'☆ Revisit this';}
+        }
+      }
+    }
+    if(!S.aiQuestion&&!S.aiLoading){
+      const savedAI=room.aiQuestions?.[String(S.idx)];
+      if(savedAI){
+        S.aiQuestion=savedAI;
+        if(S.history.length>0)S.history[S.history.length-1].aiQuestion=savedAI;
+        render();
+      }
+    }
+  });
+}
+
+async function nextQ(){
+  await saveNote();
+  S.currentNote='';S.aiQuestion='';S.aiLoading=false;stopPoll();
+  const room=await gRoom();if(!room)return;
+  const ni=S.idx+1;
+  if(ni>=S.qList.length){await endSession();goTo('done');return}
+  const upd={...room,phase:'answering',idx:ni,startedAt:Date.now()};
+  await sRoom(upd);await enterQFromRoom(upd);
+}
+
+async function sepSkip(){
+  if(!confirm('Skip this question?'))return;stopPoll();stopCD();
+  await pushHistory(S.qList[S.idx],'—','—',true);
+  const room=await gRoom();if(!room)return;
+  const ni=S.idx+1;
+  if(ni>=S.qList.length){await endSession();goTo('done');return}
+  const upd={...room,phase:'answering',idx:ni,startedAt:Date.now()};
+  await sRoom(upd);S.currentNote='';await enterQFromRoom(upd);
+}
+
+async function openReport(){await pullHistory();goTo('report')}
+
+function resetAll(){
+  stopPoll();stopCD();
+  S={screen:'landing',mode:null,selCats:new Set(['icebreakers','religion','love','communication']),
+    timerSec:180,qList:[],idx:0,nameA:'',nameB:'',sdPhase:'A',sdAAnswer:'',sdBAnswer:'',
+    role:null,myName:'',partnerName:'',roomCode:'',myAns:'',partnerAns:'',
+    iSub:false,partnerSub:false,timeLeft:0,pollId:null,cdId:null,history:[],currentNote:'',qCount:0,aiQuestion:'',aiLoading:false,
+    partnerPresence:'ok'};
+  goTo('landing');
+}
+
+window.addEventListener('beforeunload',()=>{
+  if(!S.roomCode||!S.role||S.mode!=='sep')return;
+  const body=JSON.stringify({role:S.role});
+  const url=API_BASE+`/api/v1/sessions/${encodeURIComponent(S.roomCode)}/leave`;
+  if(navigator.sendBeacon){
+    navigator.sendBeacon(url,new Blob([body],{type:'application/json'}));
+  }
+});
+
+// ─── Render ───────────────────────────────────────────────
+
+function render(){
+  const map={
+    landing:rLanding,'sd-setup':rSdSetup,'sd-q':rSdQ,'sd-handoff':rSdHandoff,'sd-reveal':rSdReveal,
+    'sep-setup':rSepSetup,'sep-join':rSepJoin,'sep-wait':rSepWait,'sep-q':rSepQ,'sep-reveal':rSepReveal,
+    done:rDone,report:rReport
+  };
+  document.getElementById('app').innerHTML=`<div class="fade">${(map[S.screen]||rLanding)()}</div>`;ev();
+}
+
+function rLanding(){return`
+<div class="rule"></div>
+<div class="title">Musk <span>&</span> Rose</div>
+<p class="sub">A guided pre-marriage question session for two — based on Suhbah Institute's 260 Essential Questions. Each person answers independently, then both answers are revealed together.</p>
+<div class="mode-grid">
+  <button class="mode-card" onclick="S.mode='same';goTo('sd-setup')">
+    <div class="mode-title">Same device</div>
+    <div class="mode-desc">One phone passed between both. Answer privately, then reveal.</div>
+  </button>
+  <button class="mode-card" onclick="S.mode='sep';S.role=null;goTo('sep-setup')">
+    <div class="mode-title">Separate devices</div>
+    <div class="mode-desc">Each person on their own phone, synced via a room code.</div>
+  </button>
+</div>
+<p style="font-size:.74rem;color:var(--text3);text-align:center">260 questions · 12 categories · answers stay private until reveal</p>`}
+
+function rSdSetup(){return`
+${backBtn('landing')}
+<div class="title-sm">Same device setup</div>
+<div class="card">
+  <div class="fg"><label class="lbl" for="mz-na" style="color:var(--musk)">Musk — his name</label><input id="mz-na" type="text" placeholder="e.g. Omar" maxlength="30"></div>
+  <div><label class="lbl" for="mz-nb" style="color:var(--rose)">Rose — her name</label><input id="mz-nb" type="text" placeholder="e.g. Aisha" maxlength="30"></div>
+</div>
+<div class="card">
+  <span class="lbl">Select categories</span>
+  <div class="cgrid" id="mz-cg">${catChips()}</div>
+  <p style="font-size:.74rem;color:var(--text3);margin-top:.5rem" id="mz-qc">${catCount()} questions selected</p>
+</div>
+<div class="card"><span class="lbl">Time per person, per question</span><div class="tsel">${timerOpts()}</div></div>
+<div class="card"><span class="lbl">Number of questions</span><div class="tsel">${countOpts()}</div><p style="font-size:.72rem;color:var(--text3);margin-top:.5rem">Sampled evenly across your selected categories</p></div>
+<button class="btn btn-p btn-full btn-lg" onclick="sdStart()">Start session →</button>`}
+
+function rSdQ(){
+  const q=S.qList[S.idx];if(!q)return'<div>Loading...</div>';
+  const isA=S.sdPhase==='A',name=isA?S.nameA:S.nameB;
+  const pct=(S.timeLeft/S.timerSec)*100,urg=S.timeLeft<=30;
+  return`
+<div class="progrow">
+  <span class="turn-pill ${isA?'turn-a':'turn-b'}">${name}'s turn</span>
+  <span style="font-size:.78rem;color:var(--text3)">${S.idx+1} of ${S.qList.length}</span>
+</div>
+<div class="trow"><div class="ttrack"><div class="tfill${urg?' urg':''}" id="mz-tf" style="width:${pct}%"></div></div><span class="tnum${urg?' urg':''}" id="mz-tn">${fmt(S.timeLeft)}</span></div>
+<div class="card"><span class="lbl">${q.cat}</span><p class="qtext">${q.text}</p></div>
+<div class="card">
+  <span class="lbl">${name}'s answer — the other person cannot see this yet</span>
+  <textarea id="mz-ta" placeholder="Write your honest answer here..."></textarea>
+  <div class="row" style="margin-top:.75rem">
+    <button class="btn btn-p" style="flex:1" onclick="${isA?'sdSubmitA()':'sdSubmitB()'}">
+      ${isA?`Submit &amp; pass to ${S.nameB} →`:'Submit — see reveal →'}
+    </button>
+    <button class="btn" style="padding:8px 16px;font-size:.8rem" onclick="sdSkip()">Skip</button>
+  </div>
+</div>`}
+
+function rSdHandoff(){return`
+<div class="handoff">
+  <div class="handoff-check">✓</div>
+  <div class="handoff-name">${S.nameA} is done</div>
+  <p class="handoff-sub">Hand the phone to <strong>${S.nameB}</strong>.<br>${S.nameA}'s answer is completely hidden until both of you have submitted.</p>
+  <button class="btn btn-p btn-lg" onclick="sdReady()">I'm ready →</button>
+  <p style="font-size:.74rem;color:var(--text3);margin-top:1rem">${S.nameB}: tap above when the phone is in your hands</p>
+</div>`}
+
+function rSdReveal(){
+  const q=S.qList[S.idx];const isLast=S.idx>=S.qList.length-1;
+  const bk=S.history[S.history.length-1]?.bookmarked||false;
+  const aiBlock=S.aiQuestion
+    ?'<div class="ai-card"><span class="ai-lbl">Go deeper</span><p class="ai-qtext">'+S.aiQuestion+'</p></div>'
+    :'<button id="mz-ai-btn" class="btn btn-full" style="margin-bottom:.75rem" onclick="fetchAIQuestion()"'+(S.aiLoading?' disabled':'')+'>'+
+      (S.aiLoading?'<span class="ai-loading">Thinking...</span>':'✦ Go deeper — AI follow-up question')+
+      '</button>';
+  return`
+<div class="progrow"><span class="badge badge-sage">Reveal</span><span style="font-size:.78rem;color:var(--text3)">${S.idx+1} of ${S.qList.length}</span></div>
+<div class="card"><span class="lbl">${q?.cat}</span><p class="qtext">${q?.text}</p></div>
+<div class="agrid">
+  <div class="abox mine"><div class="aname" style="color:var(--musk)">Musk · ${S.nameA}</div><div class="atext">${S.sdAAnswer||'—'}</div></div>
+  <div class="abox theirs"><div class="aname" style="color:var(--rose)">Rose · ${S.nameB}</div><div class="atext">${S.sdBAnswer||'—'}</div></div>
+</div>
+<div style="display:flex;justify-content:flex-end;margin-bottom:.75rem">
+  <button id="mz-bk-btn" class="btn btn-bk${bk?' active':''}" onclick="toggleBookmark()">${bk?'★ Revisit this':'☆ Revisit this'}</button>
+</div>
+<div class="note-card">
+  <span class="note-lbl">Discussion note — optional</span>
+  <textarea class="note-textarea" id="mz-note" placeholder="What stood out? Any key takeaways or things to revisit...">${S.currentNote}</textarea>
+</div>
+${aiBlock}
+<p style="font-size:.78rem;color:var(--text2);text-align:center;margin-bottom:.75rem">Take a moment to discuss before moving on.</p>
+<button class="btn btn-p btn-full btn-lg" onclick="sdNext()">${isLast?'Finish session':'Next question →'}</button>`}
+
+function rSepSetup(){return`
+${backBtn('landing')}
+<div class="title-sm">Separate devices — create session</div>
+<div class="card"><div class="fg" style="margin-bottom:0"><label class="lbl" for="mz-na" style="color:var(--musk)">Musk — his name</label><input id="mz-na" type="text" placeholder="e.g. Omar" maxlength="30"></div></div>
+<div class="card">
+  <span class="lbl">Select categories</span>
+  <div class="cgrid" id="mz-cg">${catChips()}</div>
+  <p style="font-size:.74rem;color:var(--text3);margin-top:.5rem" id="mz-qc">${catCount()} questions selected</p>
+</div>
+<div class="card"><span class="lbl">Time per question</span><div class="tsel">${timerOpts()}</div></div>
+<div class="card"><span class="lbl">Number of questions</span><div class="tsel">${countOpts()}</div><p style="font-size:.72rem;color:var(--text3);margin-top:.5rem">Sampled evenly across your selected categories</p></div>
+<button class="btn btn-p btn-full btn-lg" style="margin-bottom:.5rem" onclick="createRoom()">Create room →</button>
+<div class="divider">or</div>
+<button class="btn btn-full" onclick="goTo('sep-join')">Join with a code</button>`}
+
+function rSepJoin(){return`
+${backBtn('sep-setup')}
+<div class="title-sm">Join a session</div>
+<div class="card">
+  <div class="fg"><label class="lbl" for="mz-ci">Room code</label><input id="mz-ci" type="text" placeholder="e.g. BCF3K9" maxlength="6" style="text-transform:uppercase;letter-spacing:.15em;font-size:1.1rem;text-align:center;font-family:monospace"></div>
+  <div class="fg"><label class="lbl" for="mz-nb2" style="color:var(--rose)">Rose — her name</label><input id="mz-nb2" type="text" placeholder="e.g. Aisha" maxlength="30"></div>
+  <button class="btn btn-p btn-full" onclick="joinRoom()">Join room →</button>
+</div>`}
+
+function rSepWait(){const isA=S.role==='A';
+const waMsg=encodeURIComponent('Join me on Musk & Rose — a pre-marriage question session.\n\nOpen the app and enter this room code:\n\n'+S.roomCode);
+return`
+<div style="text-align:center;margin-bottom:1.25rem">
+  <div class="title">${isA?'Share this code':'Almost there'}</div>
+  <p style="font-size:.82rem;color:var(--text2)">${isA?'Ask your partner to open this file and enter the code below.':'Session starts once both of you have joined.'}</p>
+</div>
+<div class="code">${S.roomCode}</div>
+${isA?`<a href="https://wa.me/?text=${waMsg}" target="_blank" class="btn btn-full" style="margin-bottom:.75rem;background:#25D366;color:#fff;border-color:#25D366;text-decoration:none">Share via WhatsApp</a>`:''}
+<div class="card">
+  <div class="srow"><span class="dot on"></span><strong>${S.myName}</strong> (you) — connected</div>
+  <div class="srow" id="mz-partner-status">${S.partnerName?`<span class="dot on"></span><strong>${S.partnerName}</strong> — connected`:`<span class="dot pulse on"></span>Waiting for partner...`}</div>
+</div>
+${isA?`<p style="font-size:.74rem;color:var(--text3);text-align:center">${S.qList.length} questions · ${S.timerSec/60} min per question</p>`:''}
+<div id="mz-partner-away" class="partner-away"></div>
+${sepLeaveBtn()}`}
+
+function rSepQ(){
+  const q=S.qList[S.idx];if(!q)return'<div>Loading...</div>';
+  const pct=(S.timeLeft/S.timerSec)*100,urg=S.timeLeft<=30;
+  return`
+<div class="progrow"><span class="badge badge-rust">${q.cat}</span><span style="font-size:.78rem;color:var(--text3)">${S.idx+1} of ${S.qList.length}</span></div>
+<div id="mz-partner-away" class="partner-away"></div>
+<div class="trow"><div class="ttrack"><div class="tfill${urg?' urg':''}" id="mz-tf" style="width:${pct}%"></div></div><span class="tnum${urg?' urg':''}" id="mz-tn">${fmt(S.timeLeft)}</span></div>
+<div class="card"><span class="lbl">Question ${S.idx+1}</span><p class="qtext">${q.text}</p></div>
+<div class="card">
+  <span class="lbl">Your answer — hidden from your partner until you both submit</span>
+  <textarea id="mz-ta" placeholder="Write your honest answer here..." ${S.iSub?'disabled':''}>${S.myAns}</textarea>
+  <div class="row" style="margin-top:.75rem">
+    <button id="mz-sb" class="btn btn-p" style="flex:1" onclick="submitAns()" ${S.iSub?'disabled':''}>${S.iSub?'Submitted':'Submit answer'}</button>
+    <button class="btn" style="padding:8px 16px;font-size:.8rem" onclick="sepSkip()">Skip</button>
+  </div>
+</div>
+<div class="srow" id="mz-ps"><span class="dot${S.partnerSub?' sub':' pulse on'}"></span>${S.partnerSub?`${S.partnerName||'Partner'} submitted`:`${S.partnerName||'Partner'} is writing...`}</div>
+${sepLeaveBtn()}`}
+
+function rSepReveal(){
+  const q=S.qList[S.idx];const isLast=S.idx>=S.qList.length-1;
+  const bk=S.history[S.history.length-1]?.bookmarked||false;
+  const aiBlock=S.aiQuestion
+    ?'<div class="ai-card"><span class="ai-lbl">Go deeper</span><p class="ai-qtext">'+S.aiQuestion+'</p></div>'
+    :'<button id="mz-ai-btn" class="btn btn-full" style="margin-bottom:.75rem" onclick="fetchAIQuestion()"'+(S.aiLoading?' disabled':'')+'>'+
+      (S.aiLoading?'<span class="ai-loading">Thinking...</span>':'✦ Go deeper — AI follow-up question')+
+      '</button>';
+  return`
+<div class="progrow"><span class="badge badge-sage">Reveal</span><span style="font-size:.78rem;color:var(--text3)">${S.idx+1} of ${S.qList.length}</span></div>
+<div id="mz-partner-away" class="partner-away"></div>
+<div class="card"><span class="lbl">The question</span><p class="qtext">${q?.text}</p></div>
+<div class="agrid">
+  <div class="abox mine"><div class="aname" style="color:var(--musk)">Musk · ${S.myName} (you)</div><div class="atext">${S.myAns||'—'}</div></div>
+  <div class="abox theirs"><div class="aname" style="color:var(--rose)">Rose · ${S.partnerName||'Partner'}</div><div class="atext">${S.partnerAns||'—'}</div></div>
+</div>
+<div style="display:flex;justify-content:flex-end;margin-bottom:.75rem">
+  <button id="mz-bk-btn" class="btn btn-bk${bk?' active':''}" onclick="toggleBookmark()">${bk?'★ Revisit this':'☆ Revisit this'}</button>
+</div>
+<div class="note-card">
+  <span class="note-lbl">Discussion note — optional, visible to both</span>
+  <textarea class="note-textarea" id="mz-note" placeholder="What stood out? Any key takeaways or things to revisit...">${S.currentNote}</textarea>
+</div>
+${aiBlock}
+<p style="font-size:.78rem;color:var(--text2);text-align:center;margin-bottom:.75rem">Discuss, add a note, then either of you can advance.</p>
+<button class="btn btn-p btn-full btn-lg" onclick="nextQ()">${isLast?'Finish session':'Next question →'}</button>
+${sepLeaveBtn()}`}
+
+function rDone(){
+  const na=S.nameA||S.myName,nb=S.nameB||S.partnerName;
+  const answered=S.history.filter(h=>!h.skipped).length;
+  const skipped=S.history.filter(h=>h.skipped).length;
+  const noted=S.history.filter(h=>h.note).length;
+  const flagged=S.history.filter(h=>h.bookmarked).length;
+  return`
+<div style="text-align:center;padding:1rem 0 .5rem">
+  <div class="rule" style="margin:0 auto 1.25rem"></div>
+  <div class="title" style="margin-bottom:.5rem">Musk <span>&</span> Rose</div>
+  <p style="font-size:.85rem;color:var(--text2);margin-bottom:1.5rem;line-height:1.65">May Allah guide you both to what is best for you in this world and the next. Ameen.</p>
+</div>
+<div class="card">
+  <div class="srow"><span class="dot on"></span>${answered} questions answered${skipped>0?` · ${skipped} skipped`:''}</div>
+  ${noted>0?`<div class="srow"><span class="dot on"></span>${noted} discussion notes added</div>`:''}
+  ${flagged>0?`<div class="srow"><span class="dot sub"></span>${flagged} question${flagged>1?'s':''} flagged to revisit</div>`:''}
+  <div class="srow"><span class="dot on"></span>${na} &amp; ${nb}</div>
+</div>
+<div class="ornament">✦ ✦ ✦</div>
+<button class="btn btn-p btn-full btn-lg" style="margin-top:.5rem" onclick="openReport()">View session report →</button>
+<button class="btn btn-full" style="margin-top:.5rem" onclick="resetAll()">Start a new session</button>`}
+
+function rReport(){
+  const na=S.history[0]?.nameA||S.nameA||S.myName;
+  const nb=S.history[0]?.nameB||S.nameB||S.partnerName;
+  const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const bookmarked=S.history.filter(h=>h.bookmarked&&!h.skipped);
+  const revisitSection=bookmarked.length?`
+<div class="revisit-section">
+  <div class="revisit-heading">★ Questions to revisit (${bookmarked.length})</div>
+  ${bookmarked.map(h=>`
+  <div class="revisit-item">
+    <div class="report-qnum" style="margin-bottom:.3rem">${h.cat}</div>
+    <div class="report-q" style="margin-bottom:.5rem">${h.question}</div>
+    <div class="report-agrid">
+      <div class="report-abox a"><div class="report-aname" style="color:var(--musk)">Musk · ${na}</div><div class="report-atext">${h.answerA||'—'}</div></div>
+      <div class="report-abox b"><div class="report-aname" style="color:var(--rose)">Rose · ${nb}</div><div class="report-atext">${h.answerB||'—'}</div></div>
+    </div>
+    ${h.note?`<div class="report-note" style="margin-top:.5rem"><div class="report-note-lbl">Note</div><div class="report-note-text">${h.note}</div></div>`:''}
+  </div>`).join('')}
+</div>`:'';
+  const grouped={};
+  S.history.forEach(h=>{if(!grouped[h.cat])grouped[h.cat]=[];grouped[h.cat].push(h)});
+  let qNum=0;
+  const sections=Object.entries(grouped).map(([cat,items])=>{
+    const rows=items.map(h=>{
+      qNum++;
+      if(h.skipped)return`<div class="report-item"><div class="report-qnum">${cat} · Q${qNum}</div><div class="report-q">${h.question}</div><span class="skipped-pill">Skipped</span></div>`;
+      return`<div class="report-item">
+        <div class="report-qnum" style="${h.bookmarked?'color:var(--rust)':''}">${h.bookmarked?'★ ':''}${cat} · Q${qNum}</div>
+        <div class="report-q">${h.question}</div>
+        <div class="report-agrid">
+          <div class="report-abox a"><div class="report-aname" style="color:var(--musk)">Musk · ${na}</div><div class="report-atext">${h.answerA||'—'}</div></div>
+          <div class="report-abox b"><div class="report-aname" style="color:var(--rose)">Rose · ${nb}</div><div class="report-atext">${h.answerB||'—'}</div></div>
+        </div>
+        ${h.note?`<div class="report-note"><div class="report-note-lbl">Discussion note</div><div class="report-note-text">${h.note}</div></div>`:''}
+        ${h.aiQuestion?`<div class="report-note" style="border-color:var(--rust-b);background:var(--rust-l)"><div class="report-note-lbl" style="color:var(--rust)">✦ AI follow-up</div><div class="report-note-text">${h.aiQuestion}</div></div>`:''}
+      </div>`;
+    }).join('');
+    return`<div class="cat-heading">${cat}</div>${rows}`;
+  }).join('');
+  return`
+<div class="no-print" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;gap:.5rem;flex-wrap:wrap">
+  <button class="btn" style="padding:7px 13px" onclick="goTo('done')">← Back</button>
+  <button class="btn btn-p" style="padding:7px 16px" onclick="window.print()">Print / Save as PDF</button>
+</div>
+<div style="margin-bottom:1.25rem">
+  <div class="rule"></div>
+  <div class="title" style="margin-bottom:.1rem">Musk <span>&</span> Rose</div>
+  <p style="font-size:.75rem;color:var(--text3);margin-bottom:.2rem">Session Report</p>
+  <p style="font-size:.8rem;color:var(--text3)">${na} &amp; ${nb} · ${date} · ${S.history.filter(h=>!h.skipped).length} questions answered</p>
+</div>
+<div class="card">${revisitSection}${sections||'<p style="color:var(--text3);font-size:.85rem">No answers recorded yet.</p>'}</div>
+<div class="no-print" style="margin-top:.75rem;display:flex;gap:.5rem">
+  <button class="btn btn-p" style="flex:1" onclick="window.print()">Print / Save as PDF</button>
+  <button class="btn" style="flex:1" onclick="resetAll()">New session</button>
+</div>
+<p class="no-print" style="font-size:.74rem;color:var(--text3);text-align:center;margin-top:.5rem">Print → Save as PDF to keep a copy</p>`;
+}
+
+function ev(){
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      const id=chip.dataset.cat;
+      if(S.selCats.has(id))S.selCats.delete(id);else S.selCats.add(id);
+      chip.classList.toggle('sel',S.selCats.has(id));
+      const el=document.getElementById('mz-qc');if(el)el.textContent=catCount()+' questions selected';
+    });
+  });
+  document.querySelectorAll('.topt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.dataset.sec!==undefined){
+        S.timerSec=parseInt(btn.dataset.sec);
+        document.querySelectorAll('[data-sec]').forEach(b=>b.classList.remove('act'));
+        btn.classList.add('act');
+      }
+      if(btn.dataset.count!==undefined){
+        S.qCount=parseInt(btn.dataset.count);
+        document.querySelectorAll('[data-count]').forEach(b=>b.classList.remove('act'));
+        btn.classList.add('act');
+      }
+    });
+  });
+  const ci=document.getElementById('mz-ci');
+  if(ci)ci.addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
+  const ta=document.getElementById('mz-ta');
+  if(ta){
+    if(S.screen==='sd-q'){ta.addEventListener('input',e=>{if(S.sdPhase==='A')S.sdAAnswer=e.target.value;else S.sdBAnswer=e.target.value})}
+    else{ta.addEventListener('input',e=>S.myAns=e.target.value);ta.value=S.myAns}
+  }
+  // Note textarea with debounced sync for separate device
+  const nt=document.getElementById('mz-note');
+  if(nt){
+    let noteTimer=null;
+    nt.value=S.currentNote;
+    nt.addEventListener('input',e=>{
+      S.currentNote=e.target.value;
+      if(S.screen==='sep-reveal'&&S.roomCode){
+        clearTimeout(noteTimer);
+        noteTimer=setTimeout(()=>api.putNote(S.roomCode,S.idx,e.target.value),700);
+      }
+    });
+  }
+}
+
+(function initLeaveModal(){
+  const modal=document.getElementById('mz-leave-modal');
+  const cancel=document.getElementById('mz-leave-cancel');
+  const confirm=document.getElementById('mz-leave-confirm');
+  if(!modal)return;
+  cancel?.addEventListener('click',closeLeaveModal);
+  confirm?.addEventListener('click',confirmLeaveRoom);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeLeaveModal()});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&modal.classList.contains('is-open'))closeLeaveModal();
+  });
+})();
+
+render();
+</script>
+</body>
+</html>

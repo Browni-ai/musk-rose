@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: musk-rose
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DBNAME
+        value: musk&rose
+      - key: MONGODB_COLLECTION
+        value: muskrose
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: SESSION_TTL_DAYS
+        value: "7"

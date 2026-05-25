@@ -25,7 +25,17 @@ Open http://localhost:8000
    - `MONGODB_COLLECTION` — `muskrose`
    - `ANTHROPIC_API_KEY` — optional, for AI follow-up questions
    - `CORS_ORIGINS` — `*` or your Render URL
-4. In Atlas → Network Access, allow Render outbound IPs (or `0.0.0.0/0` for testing).
+4. In Atlas → **Network Access**, allow `0.0.0.0/0` (or Render’s IPs) so the app can reach MongoDB.
+5. Set `CORS_ORIGINS` to `https://musk-rose.onrender.com` (or `*` for testing). CORS does **not** fix 502 errors — same-origin deploy does not need it for normal use.
+
+### 502 Bad Gateway on Render
+
+Usually **not** CORS. Check:
+
+1. **`MONGODB_URI`** is set in Render Environment (correct Atlas user/password).
+2. **Atlas Network Access** allows connections from anywhere (`0.0.0.0/0`) while testing.
+3. Redeploy after env changes. Logs should show `Uvicorn running on http://0.0.0.0:10000` (Render sets `PORT` automatically).
+4. Health check: `https://musk-rose.onrender.com/api/v1/health` should return JSON (not 502).
 
 ## API (v1)
 

@@ -198,6 +198,7 @@ const CATS=[
 ];
 
 const API_BASE='';
+const APP_URL='https://musk-rose.onrender.com/';
 
 const api={
   async req(path,opt={}){
@@ -873,7 +874,7 @@ ${backBtn('sep-setup')}
 </div>`}
 
 function rSepWait(){const isA=S.role==='A';
-const waMsg=encodeURIComponent('Join me on Musk & Rose — a pre-marriage question session.\n\nOpen the app and enter this room code:\n\n'+S.roomCode);
+const waMsg=encodeURIComponent('Join me on Musk & Rose — a pre-marriage question session.\n\nOpen the app:\n'+APP_URL+'\n\nThen choose Separate devices → Join with a code:\n\n'+S.roomCode);
 return`
 <div style="text-align:center;margin-bottom:1.25rem">
   <div class="title">${isA?'Share this code':'Almost there'}</div>
